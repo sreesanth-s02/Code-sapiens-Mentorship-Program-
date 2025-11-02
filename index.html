@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InternConnect | Home</title>
+  <link rel="stylesheet" href="style1.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <header class="navbar">
+    <div class="logo">InternConnect</div>
+    <i class="menu-icon" onclick="toggleMenu()">☰</i>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </header>
+
+  <!-- ====== HERO SECTION ====== -->
+  <section class="hero">
+    <h1>Find Your Perfect Internship</h1>
+    <p>Connecting passionate students with real opportunities worldwide.</p>
+    <a href="login.html" class="btn">Login</a>
+  </section>
+
+  <!-- ====== OUR MISSION ====== -->
+  <section class="section dark">
+    <h2>Our Mission</h2>
+    <p>We help students and fresh graduates discover verified internships that match their career goals. Through global partnerships and AI-driven matching, we make opportunities accessible to everyone, everywhere.</p>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="section dark">
+    <h2>Testimonials</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Avatar" class="avatar">
+        <div class="testimonial-text">
+          <p>"InternConnect helped me land my first remote internship. The platform’s seamless process helped me find the right internship in no time—truly a game-changer."</p>
+          <h4>— Priya Sharma</h4>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Avatar" class="avatar">
+        <div class="testimonial-text">
+          <p>"The matching algorithm saved me so much time! Thanks to InternConnect, I landed my dream internship with just a few clicks—super user-friendly and reliable!"</p>
+          <h4>— Arjun Patel</h4>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Avatar" class="avatar">
+        <div class="testimonial-text">
+          <p>"I found a verified company that perfectly fit my goals! InternConnect made it so easy to discover and apply for internships relevant to my career goals."</p>
+          <h4>— Sophia Kim</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <small>© 2025 InternConnect. All rights reserved.</small>
+  </footer>
+
+  <!-- ====== SCRIPT (for hamburger menu) ====== -->
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("navLinks");
+      nav.classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>

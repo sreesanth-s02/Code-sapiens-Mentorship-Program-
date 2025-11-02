@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Domain</title>
+  <style>
+    /* ====== GLOBAL ====== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141e30, #0a0f1a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      padding: 20px; /* ✅ ensures no cut-off on mobile */
+      overflow-x: hidden; /* ✅ prevents sideways scrolling */
+    }
+
+    /* ====== CONTAINER ====== */
+    .container {
+      background-color: #7326c8;
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 90%;             /* ✅ fits mobile screens */
+      max-width: 550px;       /* desktop limit */
+      animation: fadeIn 0.8s ease;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+    }
+
+    /* ====== DOMAIN BUTTONS ====== */
+    .domains {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .domain {
+      background-color: #a14af5;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .domain:hover {
+      background-color: #8b33d9;
+      transform: scale(1.05);
+    }
+
+    .domain.selected {
+      background-color: #4b0082;
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(255,255,255,0.3);
+    }
+
+    /* ====== NEXT BUTTON ====== */
+    #nextBtn {
+      margin-top: 30px;
+      background-color: #00b894;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #nextBtn:hover {
+      background-color: #019874;
+      transform: translateY(-2px);
+    }
+
+    /* ====== ANIMATION ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+        border-radius: 18px;
+      }
+
+      .domain {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      #nextBtn {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Select Your Domain</h2>
+
+    <div class="domains" id="domains">
+      <div class="domain">Web Development</div>
+      <div class="domain">Data Science</div>
+      <div class="domain">Machine Learning</div>
+      <div class="domain">App Development</div>
+      <div class="domain">Cybersecurity</div>
+      <div class="domain">Artificial Intelligence</div>
+      <div class="domain">UI/UX Design</div>
+      <div class="domain">Cloud Computing</div>
+    </div>
+
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <script>
+    const domains = document.querySelectorAll('.domain');
+    const nextBtn = document.getElementById('nextBtn');
+    let selectedDomain = null;
+
+    // Handle selection
+    domains.forEach(domain => {
+      domain.addEventListener('click', () => {
+        domains.forEach(d => d.classList.remove('selected'));
+        domain.classList.add('selected');
+        selectedDomain = domain.textContent;
+      });
+    });
+
+    // Go to next page
+    nextBtn.addEventListener('click', () => {
+      if (!selectedDomain) {
+        alert("Please select a domain before continuing.");
+        return;
+      }
+      window.location.href = `skills.html?domain=${encodeURIComponent(selectedDomain)}`;
+    });
+  </script>
+
+</body>
+</html>

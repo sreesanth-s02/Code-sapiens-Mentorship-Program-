@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Company — Internship Details</title>
+  <style>
+    :root{
+      --bg:#0e1525;
+      --card:#111421;
+      --accent:#8359ef;
+      --accent-2:#00b894;
+      --muted:#cfcfff;
+      --white:#fff;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Poppins", sans-serif;
+      background:linear-gradient(180deg,#071023 0%,var(--bg) 100%);
+      color:var(--white);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .wrap {
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .card {
+      background:var(--card);
+      border-radius:14px;
+      padding:20px;
+      border:1px solid rgba(139,92,246,0.06);
+      box-shadow:0 12px 36px rgba(0,0,0,0.55);
+    }
+
+    /* left summary */
+    .summary { display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+    .back { background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--white); padding:8px 10px; border-radius:8px; cursor:pointer; }
+    .logo {
+      width:76px; height:76px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:30px; color:var(--accent);
+      background: rgba(167,138,250,0.04);
+      margin-top:6px;
+    }
+    .role { font-size:1.1rem; font-weight:700; margin-top:6px; }
+    .company { color:var(--muted); margin-bottom:6px; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .chip { background:var(--glass); padding:6px 8px; border-radius:8px; font-size:0.9rem; color:var(--muted); border:1px solid rgba(255,255,255,0.02); }
+
+    .paid-badge { background: linear-gradient(90deg,var(--accent-2),#00ffc9); color:#042; padding:6px 10px; border-radius:999px; font-weight:700; }
+    .free-badge { background: rgba(255,255,255,0.04); color:var(--muted); padding:6px 10px; border-radius:999px; font-weight:600; border:1px solid rgba(255,255,255,0.02); }
+
+    .summary .apply-row { display:flex; gap:10px; margin-top:10px; width:100%; }
+    .apply-btn { background:linear-gradient(90deg,var(--accent), #a78bfa); color:white; border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; flex:1; }
+    .save-btn { background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); padding:10px 12px; border-radius:10px; cursor:pointer; }
+
+    /* details column */
+    .details { padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); border:1px solid rgba(255,255,255,0.02); }
+    .section { margin-bottom:18px; }
+    .section h3 { margin:0 0 8px 0; color:var(--accent); font-size:1rem; }
+    .section p, .section li { color:var(--muted); line-height:1.45; margin:6px 0; font-size:0.95rem; }
+    .list { padding-left:18px; color:var(--muted); margin:8px 0; }
+
+    .meta-line { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
+    .meta-line .m { background:var(--glass); padding:8px 10px; border-radius:8px; color:var(--muted); font-size:0.9rem; border:1px solid rgba(255,255,255,0.02); }
+
+    /* small helper */
+    .note { font-size:0.9rem; color:var(--muted); margin-top:6px; }
+
+    @media (max-width:980px){
+      .wrap { grid-template-columns: 1fr; }
+      .summary { order:2; }
+      .details { order:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="card summary" id="summaryCard">
+      <button class="back" id="backBtn">← Back to listings</button>
+      <div class="logo" id="logo">C</div>
+      <div class="role" id="role">Role — Loading</div>
+      <div class="company" id="company">Company • Location</div>
+
+      <div class="chips">
+        <div class="chip" id="durationChip">Duration</div>
+        <div class="chip" id="modeChip">Mode</div>
+        <div class="chip" id="levelChip">Level</div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;width:100%;justify-content:flex-start;margin-top:8px;">
+        <div id="paidBadge" class="paid-badge" style="display:none">Paid</div>
+        <div id="freeBadge" class="free-badge" style="display:none">Free (Certificate)</div>
+      </div>
+
+      <div class="note" id="vacancy">Vacancies: —</div>
+
+      <div class="apply-row">
+        <button class="apply-btn" id="applyBtn">Apply Now</button>
+        <button class="save-btn" id="saveBtn">Save</button>
+      </div>
+
+      <div class="note" style="margin-top:10px;">Click Apply to proceed to the application form. You will be able to review and submit your details there.</div>
+    </div>
+
+    <div class="card details" id="detailsCard">
+      <div class="section">
+        <h3>About the Internship</h3>
+        <p id="aboutText">Loading description…</p>
+      </div>
+
+      <div class="section">
+        <h3>Prerequisites (Needed to know before taking this)</h3>
+        <ul class="list" id="prereqList">
+          <li>Loading…</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h3>Course Outcome</h3>
+        <ul class="list" id="outcomeList">
+          <li>Loading…</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h3>Skills Required / Good to have</h3>
+        <p id="skillsReq">—</p>
+      </div>
+
+      <div class="section">
+        <h3>Location</h3>
+        <p id="locationText">—</p>
+      </div>
+
+      <div class="section">
+        <h3>More Details</h3>
+        <p id="moreDetails">—</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded company dataset (24 entries) — keep in sync with your listing
+    const companies = {
+      pixelforge: {
+        id:'pixelforge', short:'PF', role:'Frontend Intern', company:'PixelForge Studios',
+        location:'Online', city:'Remote', duration:'3 Months', level:'Intermediate',
+        isPaid:true, stipend:'₹ 18,000 / month',
+        about:'Work on interactive frontend components, performance and accessibility for production web apps.',
+        prereqs: ['HTML & CSS fundamentals','JavaScript (ES6+)','Familiarity with React'],
+        outcomes: ['Build production-ready components','Understand accessibility and performance','Work with design systems'],
+        skills:'HTML • CSS • JavaScript • React',
+        more:'Start: Flexible • Interviews: coding task + short chat', vacancy:3
+      },
+
+      codenest: {
+        id:'codenest', short:'CN', role:'Full Stack Intern', company:'CodeNest',
+        location:'Office', city:'Bengaluru', duration:'6 Months', level:'Advanced',
+        isPaid:true, stipend:'₹ 22,000 / month',
+        about:'End-to-end feature development on a full stack product, REST APIs and CI/CD workflows.',
+        prereqs:['JavaScript/TypeScript','Node.js/Express','Basic DB knowledge (SQL/NoSQL)'],
+        outcomes:['Deliver backend services','Integrate APIs with frontends','Work with deployment pipelines'],
+        skills:'JavaScript • Node.js • React • SQL',
+        more:'Start: Jan 2026 • Interviews: coding + system design', vacancy:4
+      },
+
+      dataverse: {
+        id:'dataverse', short:'DV', role:'Data Science Intern', company:'DataVerse Analytics',
+        location:'Online', city:'Remote', duration:'4 Months', level:'Skilled',
+        isPaid:true, stipend:'₹ 20,000 / month',
+        about:'Data cleaning, exploratory analysis and dashboarding to support product decisions.',
+        prereqs:['Python basics','SQL queries','Familiarity with Excel/Tableau'],
+        outcomes:['Create dashboards','Understand analytics workflows','Communicate insights'],
+        skills:'Python • SQL • Tableau',
+        more:'Start: Flexible • Interviews: take-home + discussion', vacancy:2
+      },
+
+      insightify: {
+        id:'insightify', short:'IN', role:'Junior Data Analyst', company:'Insightify Labs',
+        location:'Office', city:'Chennai', duration:'3 Months', level:'Basic',
+        isPaid:false, stipend:'Unpaid (Certificate)',
+        about:'Assist in creating reports and dashboards and perform data validation tasks.',
+        prereqs:['Comfort with Excel/SQL','Basic stats knowledge'],
+        outcomes:['Produce actionable reports','Work with stakeholders','Learn visualization best practices'],
+        skills:'SQL • Excel • Python',
+        more:'Start: Rolling • Interviews: discussion', vacancy:2
+      },
+
+      neuratech: {
+        id:'neuratech', short:'NT', role:'ML Intern', company:'NeuraTech',
+        location:'Office', city:'Hyderabad', duration:'5 Months', level:'Advanced',
+        isPaid:true, stipend:'₹ 35,000 / month',
+        about:'Model development, experimentation and productionizing ML pipelines for product features.',
+        prereqs:['Strong Python','Familiarity with TensorFlow or PyTorch','Understanding of model evaluation'],
+        outcomes:['Deploy ML models','Work with pipelines','Improve model performance'],
+        skills:'Python • TensorFlow • Scikit-learn',
+        more:'Start: Aug 2025 • Interviews: coding + ML case study', vacancy:2
+      },
+
+      cortexai: {
+        id:'cortexai', short:'CA', role:'Research Assistant (ML)', company:'CortexAI',
+        location:'Online', city:'Remote', duration:'6 Months', level:'Advanced',
+        isPaid:false, stipend:'Unpaid with certificate',
+        about:'Assist research team with experiments and prototype development.',
+        prereqs:['Python','PyTorch','Comfort with math and experiments'],
+        outcomes:['Research experience','Publishable prototypes','Hands-on model training'],
+        skills:'Python • PyTorch • Model Evaluation',
+        more:'Start: Flexible • Interviews: research discussion', vacancy:1
+      },
+
+      apploom: {
+        id:'apploom', short:'AL', role:'Android Developer Intern', company:'AppLoom',
+        location:'Office', city:'Pune', duration:'3 Months', level:'Basic',
+        isPaid:true, stipend:'₹ 12,000 / month',
+        about:'Work on Android app features and testing across devices.',
+        prereqs:['Java/Kotlin basics','Android Studio familiarity'],
+        outcomes:['Ship mobile features','Testing & debugging apps','Work with APIs'],
+        skills:'Java • Kotlin • Firebase',
+        more:'Start: Rolling', vacancy:2
+      },
+
+      swiftworks: {
+        id:'swiftworks', short:'SW', role:'iOS Developer Intern', company:'SwiftWorks',
+        location:'Office', city:'Bengaluru', duration:'4 Months', level:'Skilled',
+        isPaid:false, stipend:'Unpaid (Certificate)',
+        about:'iOS UI implementation and integration with backend services.',
+        prereqs:['Swift basics','Xcode experience'],
+        outcomes:['Build iOS screens','Understand app architecture','Testing on devices'],
+        skills:'Swift • iOS • Firebase',
+        more:'Start: Rolling', vacancy:1
+      },
+
+      shieldify: {
+        id:'shieldify', short:'SH', role:'Security Analyst Intern', company:'Shieldify',
+        location:'Office', city:'Delhi', duration:'3 Months', level:'Intermediate',
+        isPaid:true, stipend:'₹ 16,000 / month',
+        about:'Perform security audits, log analysis and vulnerability triage.',
+        prereqs:['Networking basics','Linux familiarity','Basic scripting (Python)'],
+        outcomes:['Identify vulnerabilities','Perform audits','Write remediation reports'],
+        skills:'Network Security • Wireshark • Python',
+        more:'Start: Flexible', vacancy:2
+      },
+
+      hacksense: {
+        id:'hacksense', short:'HS', role:'Ethical Hacking Intern', company:'HackSense',
+        location:'Online', city:'Remote', duration:'2 Months', level:'Basic',
+        isPaid:false, stipend:'₹ 10,000 / month',
+        about:'Hands-on pentesting tasks and vulnerability reporting under supervision.',
+        prereqs:['Kali Linux basics','Familiarity with Metasploit'],
+        outcomes:['Penetration testing experience','Reporting & remediation suggestions'],
+        skills:'Ethical Hacking • Metasploit • Kali Linux',
+        more:'Start: Rolling', vacancy:3
+      },
+
+      deepvision: {
+        id:'deepvision', short:'DV2', role:'AI Intern', company:'DeepVision AI',
+        location:'Office', city:'Bengaluru', duration:'6 Months', level:'Advanced',
+        isPaid:true, stipend:'₹ 40,000 / month',
+        about:'Computer vision model development and deployment for product features.',
+        prereqs:['Python','OpenCV','Experience with CNNs'],
+        outcomes:['Deploy vision models','Improve ML pipelines','Work on large datasets'],
+        skills:'Python • Computer Vision • OpenCV',
+        more:'Start: Sep 2025', vacancy:2
+      },
+
+      cognitia: {
+        id:'cognitia', short:'CG', role:'NLP Intern', company:'Cognitia',
+        location:'Online', city:'Remote', duration:'4 Months', level:'Skilled',
+        isPaid:false, stipend:'Unpaid with certificate',
+        about:'Work on NLP pipelines and assist in dataset creation and model evaluation.',
+        prereqs:['Python','NLP basics','Familiarity with tokenization'],
+        outcomes:['Build NLP pipelines','Dataset curation experience','Model evaluation'],
+        skills:'Natural Language Processing • Python • TensorFlow',
+        more:'Start: Flexible', vacancy:1
+      },
+
+      designhub: {
+        id:'designhub', short:'DH', role:'UX Research Intern', company:'DesignHub',
+        location:'Online', city:'Remote', duration:'3 Months', level:'Basic',
+        isPaid:false, stipend:'Unpaid (Certificate)',
+        about:'Conduct user interviews and assist in usability research.',
+        prereqs:['Understanding of research methods','Figma basics'],
+        outcomes:['Conduct user studies','Create research reports','Contribute to prototypes'],
+        skills:'User Research • Figma • Prototyping',
+        more:'Start: Rolling', vacancy:2
+      },
+
+      protoedge: {
+        id:'protoedge', short:'PE', role:'UI Design Intern', company:'ProtoEdge',
+        location:'Office', city:'Mumbai', duration:'3 Months', level:'Skilled',
+        isPaid:true, stipend:'₹ 12,000 / month',
+        about:'Designing UI screens and collaborating with frontend engineers.',
+        prereqs:['Figma/Adobe XD','Wireframing skills'],
+        outcomes:['Produce UI screens','Work with designers & engineers','Learn handoff workflows'],
+        skills:'Figma • Adobe XD • Wireframing',
+        more:'Start: Flexible', vacancy:2
+      },
+
+      skystack: {
+        id:'skystack', short:'SS', role:'DevOps Intern', company:'SkyStack Solutions',
+        location:'Office', city:'Bengaluru', duration:'6 Months', level:'Advanced',
+        isPaid:true, stipend:'₹ 26,000 / month',
+        about:'Work on CI/CD, containerization and infrastructure automation.',
+        prereqs:['Docker basics','Kubernetes exposure','Linux familiarity'],
+        outcomes:['Implement CI/CD','Manage clusters','Work with cloud infra'],
+        skills:'Docker • Kubernetes • AWS',
+        more:'Start: Feb 2026', vacancy:2
+      },
+
+      cloudly: {
+        id:'cloudly', short:'CL', role:'Cloud Engineering Intern', company:'Cloudly Systems',
+        location:'Online', city:'Remote', duration:'5 Months', level:'Skilled',
+        isPaid:false, stipend:'Unpaid (Certificate)',
+        about:'Assist in cloud deployments and monitoring tasks.',
+        prereqs:['Cloud basics (AWS/GCP)','Scripting (bash/python)'],
+        outcomes:['Deploy services','Understand monitoring & costs','Assist infra team'],
+        skills:'AWS • GCP • Docker',
+        more:'Start: Rolling', vacancy:2
+      },
+
+      frontendly: {
+        id:'frontendly', short:'FL', role:'Frontend Intern', company:'Frontendly',
+        location:'Online', city:'Remote', duration:'3 Months', level:'Basic',
+        isPaid:true, stipend:'₹ 16,000 / month',
+        about:'Work on landing pages and component libraries.',
+        prereqs:['HTML/CSS','JavaScript basics'],
+        outcomes:['Create reusable components','Optimize pages','Work with designers'],
+        skills:'HTML • CSS • JavaScript',
+        more:'Start: Flexible', vacancy:2
+      },
+
+      backendpro: {
+        id:'backendpro', short:'BP', role:'Backend Intern', company:'BackendPro',
+        location:'Office', city:'Hyderabad', duration:'4 Months', level:'Intermediate',
+        isPaid:false, stipend:'₹ 22,000 / month',
+        about:'Develop APIs and backend services for product features.',
+        prereqs:['Node.js/Express','Database fundamentals'],
+        outcomes:['Build APIs','Understand scaling & testing','Work with logging systems'],
+        skills:'Node.js • Express.js • SQL',
+        more:'Start: Rolling', vacancy:2
+      },
+
+      analyticsplus: {
+        id:'analyticsplus', short:'AP', role:'Data Analyst Intern', company:'AnalyticsPlus',
+        location:'Office', city:'Bengaluru', duration:'3 Months', level:'Skilled',
+        isPaid:true, stipend:'₹ 15,000 / month',
+        about:'Design dashboards and analyze product metrics.',
+        prereqs:['SQL','Excel','Basic Python'],
+        outcomes:['Deliver dashboards','Translate metrics to product insights'],
+        skills:'SQL • Excel • Python',
+        more:'Start: Flexible', vacancy:2
+      },
+
+      mlbase: {
+        id:'mlbase', short:'MB', role:'Applied ML Intern', company:'MLBase',
+        location:'Online', city:'Remote', duration:'5 Months', level:'Advanced',
+        isPaid:false, stipend:'₹ 32,000 / month',
+        about:'Work on end-to-end ML projects and model evaluation tasks.',
+        prereqs:['Python','Scikit-learn','Feature engineering'],
+        outcomes:['End-to-end ML pipelines','Model evaluation experience'],
+        skills:'Python • Scikit-learn • Feature Engineering',
+        more:'Start: Flexible', vacancy:2
+      },
+
+      appsmiths: {
+        id:'appsmiths', short:'AS', role:'Mobile Intern', company:'AppSmiths',
+        location:'Office', city:'Chennai', duration:'3 Months', level:'Basic',
+        isPaid:true, stipend:'₹ 11,000 / month',
+        about:'Assist building mobile features and QA for apps.',
+        prereqs:['Flutter/Dart basics','Firebase knowledge'],
+        outcomes:['Ship features','Test on devices','Collaborate with QA'],
+        skills:'Flutter • Dart • Firebase',
+        more:'Start: Rolling', vacancy:2
+      },
+
+      securecore: {
+        id:'securecore', short:'SC', role:'Security Research Intern', company:'SecureCore',
+        location:'Office', city:'Bengaluru', duration:'4 Months', level:'Skilled',
+        isPaid:false, stipend:'₹ 20,000 / month',
+        about:'Assist security research and vulnerability disclosure processes.',
+        prereqs:['Penetration testing basics','Burp Suite knowledge'],
+        outcomes:['Research experience','Report vulnerabilities'],
+        skills:'Penetration Testing • Burp Suite • Python',
+        more:'Start: Flexible', vacancy:1
+      },
+
+      aistart: {
+        id:'aistart', short:'AS2', role:'AI Intern', company:'AIStart',
+        location:'Online', city:'Remote', duration:'4 Months', level:'Skilled',
+        isPaid:true, stipend:'₹ 21,000 / month',
+        about:'Prototype AI features and work on NLP/computer vision tasks.',
+        prereqs:['Python','PyTorch','NLP basics'],
+        outcomes:['Prototype models','Work on datasets','Collaborate with engineers'],
+        skills:'Python • PyTorch • NLP',
+        more:'Start: Flexible', vacancy:2
+      },
+
+      uxlabs: {
+        id:'uxlabs', short:'UX', role:'UX Design Intern', company:'UXLabs',
+        location:'Online', city:'Remote', duration:'3 Months', level:'Basic',
+        isPaid:false, stipend:'Unpaid (Certificate)',
+        about:'Support UX team in wireframing and user research.',
+        prereqs:['Figma basics','Interest in UX research'],
+        outcomes:['Build wireframes','Conduct usability tests'],
+        skills:'Figma • User Research • Wireframing',
+        more:'Start: Rolling', vacancy:2
+      }
+    };
+
+    // Helper - read query param (id preferred, fallback to company name)
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    function findCompany() {
+      const id = getParam('id');
+      const companyName = getParam('company');
+      if (id && companies[id]) return companies[id];
+      if (companyName) {
+        const key = companyName.toString().trim().toLowerCase();
+        // search by company name (case-insensitive)
+        for (const k in companies) {
+          if (companies[k].company && companies[k].company.toString().toLowerCase() === key) return companies[k];
+        }
+        // partial match
+        for (const k in companies) {
+          if (companies[k].company && companies[k].company.toString().toLowerCase().includes(key)) return companies[k];
+        }
+      }
+      // fallback to the first company
+      return companies['pixelforge'];
+    }
+
+    // Render company details into DOM
+    function renderCompany(c) {
+      document.getElementById('logo').textContent = c.short || c.company.charAt(0);
+      document.getElementById('role').textContent = c.role;
+      document.getElementById('company').textContent = `${c.company} • ${c.city || c.location}`;
+      document.getElementById('durationChip').textContent = c.duration || '—';
+      document.getElementById('modeChip').textContent = c.location || '—';
+      document.getElementById('levelChip').textContent = c.level || '—';
+      document.getElementById('vacancy').textContent = `Vacancies: ${c.vacancy || '—'}`;
+
+      // badges
+      if (c.isPaid) {
+        document.getElementById('paidBadge').style.display = 'inline-block';
+        document.getElementById('freeBadge').style.display = 'none';
+      } else {
+        document.getElementById('paidBadge').style.display = 'none';
+        document.getElementById('freeBadge').style.display = 'inline-block';
+      }
+
+      // left summary apply/save handlers
+      const applyBtn = document.getElementById('applyBtn');
+      applyBtn.onclick = () => {
+        const params = new URLSearchParams({
+          company: c.company,
+          role: c.role,
+          paid: c.isPaid ? 'Paid' : 'Free'
+        });
+        window.location.href = `apply.html?${params.toString()}`;
+      };
+
+      document.getElementById('saveBtn').onclick = () => {
+        // simple mock save using localStorage
+        const saved = JSON.parse(localStorage.getItem('savedCompanies') || '[]');
+        if (!saved.includes(c.id)) {
+          saved.push(c.id);
+          localStorage.setItem('savedCompanies', JSON.stringify(saved));
+          alert('Saved to favorites');
+        } else {
+          alert('Already saved');
+        }
+      };
+
+      // details content
+      document.getElementById('aboutText').textContent = c.about || '—';
+      const pre = document.getElementById('prereqList');
+      pre.innerHTML = '';
+      (c.prereqs || []).forEach(p => {
+        const li = document.createElement('li');
+        li.textContent = p;
+        pre.appendChild(li);
+      });
+
+      const out = document.getElementById('outcomeList');
+      out.innerHTML = '';
+      (c.outcomes || []).forEach(o => {
+        const li = document.createElement('li');
+        li.textContent = o;
+        out.appendChild(li);
+      });
+
+      document.getElementById('skillsReq').textContent = c.skills || '—';
+      document.getElementById('locationText').textContent = c.isPaid ? `${c.location} — ${c.city}` : `${c.location} (Remote / Office)`;
+      document.getElementById('moreDetails').textContent = c.more || '—';
+    }
+
+    // init
+    (function init() {
+      const c = findCompany();
+      renderCompany(c);
+
+      // back button
+      document.getElementById('backBtn').addEventListener('click', () => {
+        // go back to listing (attempt to preserve history; otherwise go to company list)
+        if (document.referrer && document.referrer.includes('company')) {
+          history.back();
+        } else {
+          window.location.href = 'companies.html'; // adapt to your listing filename
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

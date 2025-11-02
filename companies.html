@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Available Internships</title>
+  <style>
+    :root{
+      --bg:#0e1525;
+      --card:#1b1f30;
+      --accent:#8b5cf6;
+      --muted:#cfcfff;
+      --white:#fff;
+      --paid-accent: #00b894;
+      --free-accent: #ffb86b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,#071023 0%,var(--bg)100%);
+      color:var(--white);
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:28px 18px;
+    }
+    .wrap {
+      width:100%;
+      max-width:1200px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    header h2 { margin:0; font-size:1.6rem; letter-spacing:0.2px; }
+    .controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+    .chip { background:rgba(255,255,255,0.03); padding:10px 14px; border-radius:12px; color:var(--muted); font-size:0.95rem; border:1px solid rgba(255,255,255,0.02); }
+
+    .companies {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+      width:100%;
+      margin-top:8px;
+    }
+
+    .card {
+      background:var(--card);
+      border-radius:14px;
+      padding:18px;
+      transition:all .22s ease;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 36px rgba(0,0,0,0.45);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:320px;
+    }
+
+    .card:hover { transform: translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,0.5); border-color: rgba(139,92,246,0.12); }
+
+    .top {
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .logo {
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:18px;
+      color:var(--accent);
+      background:rgba(167,138,250,0.06);
+      flex-shrink:0;
+    }
+
+    .role { font-weight:800; font-size:1.05rem; margin:0 0 4px 0; color:#fff; }
+    .company { font-size:0.9rem; color:var(--muted); margin-bottom:6px; }
+
+    .meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+    .meta .m { background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:10px; font-size:0.85rem; color:var(--muted); border:1px solid rgba(255,255,255,0.02); }
+
+    .stipend {
+      margin-top:8px;
+      background: rgba(0,0,0,0.12);
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .skills-row { margin-top:10px; color:var(--muted); font-size:0.85rem; display:flex; gap:8px; flex-wrap:wrap; }
+    .skill-pill { background:rgba(255,255,255,0.02); padding:7px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.02); }
+
+    .controls-right { display:flex; gap:10px; align-items:center; }
+
+    .filter-toggle {
+      display:flex;
+      gap:8px;
+      background:rgba(255,255,255,0.02);
+      padding:6px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .filter-toggle button {
+      background:transparent; border:0; color:var(--muted); padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700;
+    }
+    .filter-toggle button.active { background:linear-gradient(90deg,var(--accent), #a78bfa); color:#fff; box-shadow:0 8px 24px rgba(139,92,246,0.08); }
+
+    .file-label { background:rgba(255,255,255,0.02); padding:8px 12px; border-radius:10px; cursor:pointer; border:1px solid rgba(255,255,255,0.03); color:var(--muted); display:flex; gap:8px; align-items:center; transition:opacity 0.3s ease; }
+    input[type=file]{ display:none; }
+
+    .no-results { padding:24px; background:rgba(255,255,255,0.02); border-radius:12px; color:var(--muted); text-align:center; }
+
+    footer { margin-top:10px; color:var(--muted); font-size:0.9rem; text-align:center; }
+
+    @media (max-width:900px){
+      .card { min-height:300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h2>Internships — Matches</h2>
+      <div class="controls">
+        <div class="controls-right">
+          <div class="filter-toggle" role="tablist" aria-label="Filter internships">
+            <button id="filterPaid">Paid</button>
+            <button id="filterFree">Free</button>
+            <button id="filterAll" class="active">All</button>
+          </div>
+          <label class="file-label">➕ Load More
+            <input id="fileInput" type="file" accept=".json,.txt" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <div id="resultsArea">
+      <div class="companies" id="companiesGrid"></div>
+    </div>
+
+    <footer>Tip: matching uses OR logic — a company appears if <strong>any</strong> selected skill matches its required skills.</footer>
+  </div>
+
+  <script>
+  // ---------- DATA ----------
+  let companies = [
+    { id:'pixelforge', short:'PF', role:'Frontend Developer Intern', company:'PixelForge Studios', location:'Online', city:'Remote', duration:'3 Months', stipend:'₹ 18,000 / month', requiredSkills:['HTML','CSS','JavaScript','React'], isPaid:true },
+    { id:'codenest', short:'CN', role:'Full Stack Intern', company:'CodeNest', location:'Office', city:'Bengaluru', duration:'6 Months', stipend:'₹ 22,000 / month', requiredSkills:['JavaScript','Node.js','React','SQL'], isPaid:true },
+    { id:'dataverse', short:'DV', role:'Data Science Intern', company:'DataVerse Analytics', location:'Online', city:'Remote', duration:'4 Months', stipend:'₹ 20,000 / month', requiredSkills:['Python','SQL','Tableau'], isPaid:true },
+    { id:'insightify', short:'IN', role:'Junior Data Analyst', company:'Insightify Labs', location:'Office', city:'Chennai', duration:'3 Months', stipend:'₹ 14,000 / month', requiredSkills:['SQL','Excel','Python'], isPaid:false },
+    { id:'neuratech', short:'NT', role:'ML Intern', company:'NeuraTech', location:'Office', city:'Hyderabad', duration:'5 Months', stipend:'₹ 35,000 / month', requiredSkills:['Python','TensorFlow','Scikit-learn'], isPaid:true },
+    { id:'cortexai', short:'CA', role:'Research Assistant (ML)', company:'CortexAI', location:'Online', city:'Remote', duration:'6 Months', stipend:'₹ 30,000 / month', requiredSkills:['Python','PyTorch','Model Evaluation'], isPaid:false },
+    { id:'apploom', short:'AL', role:'Android Developer Intern', company:'AppLoom', location:'Office', city:'Pune', duration:'3 Months', stipend:'₹ 12,000 / month', requiredSkills:['Java','Kotlin','Firebase'], isPaid:true },
+    { id:'swiftworks', short:'SW', role:'iOS Developer Intern', company:'SwiftWorks', location:'Office', city:'Bengaluru', duration:'4 Months', stipend:'₹ 18,000 / month', requiredSkills:['Swift','iOS','Firebase'], isPaid:false },
+    { id:'shieldify', short:'SH', role:'Security Analyst Intern', company:'Shieldify', location:'Office', city:'Delhi', duration:'3 Months', stipend:'₹ 16,000 / month', requiredSkills:['Network Security','Wireshark','Python'], isPaid:true },
+    { id:'hacksense', short:'HS', role:'Ethical Hacking Intern', company:'HackSense', location:'Online', city:'Remote', duration:'2 Months', stipend:'₹ 10,000 / month', requiredSkills:['Ethical Hacking','Metasploit','Kali Linux'], isPaid:false },
+    { id:'deepvision', short:'DV2', role:'AI Intern', company:'DeepVision AI', location:'Office', city:'Bengaluru', duration:'6 Months', stipend:'₹ 40,000 / month', requiredSkills:['Python','Computer Vision','OpenCV'], isPaid:true },
+    { id:'cognitia', short:'CG', role:'NLP Intern', company:'Cognitia', location:'Online', city:'Remote', duration:'4 Months', stipend:'₹ 28,000 / month', requiredSkills:['Natural Language Processing','Python','TensorFlow'], isPaid:false },
+    { id:'designhub', short:'DH', role:'UX Research Intern', company:'DesignHub', location:'Online', city:'Remote', duration:'3 Months', stipend:'Unpaid (Certificate)', requiredSkills:['User Research','Figma','Prototyping'], isPaid:false },
+    { id:'protoedge', short:'PE', role:'UI Design Intern', company:'ProtoEdge', location:'Office', city:'Mumbai', duration:'3 Months', stipend:'₹ 12,000 / month', requiredSkills:['Figma','Adobe XD','Wireframing'], isPaid:true },
+    { id:'skystack', short:'SS', role:'DevOps Intern', company:'SkyStack Solutions', location:'Office', city:'Bengaluru', duration:'6 Months', stipend:'₹ 26,000 / month', requiredSkills:['Docker','Kubernetes','AWS'], isPaid:true },
+    { id:'cloudly', short:'CL', role:'Cloud Engineering Intern', company:'Cloudly Systems', location:'Online', city:'Remote', duration:'5 Months', stipend:'₹ 24,000 / month', requiredSkills:['AWS','GCP','Docker'], isPaid:false },
+    { id:'frontendly', short:'FL', role:'Frontend Intern', company:'Frontendly', location:'Online', city:'Remote', duration:'3 Months', stipend:'₹ 16,000 / month', requiredSkills:['HTML','CSS','JavaScript'], isPaid:true },
+    { id:'backendpro', short:'BP', role:'Backend Intern', company:'BackendPro', location:'Office', city:'Hyderabad', duration:'4 Months', stipend:'₹ 22,000 / month', requiredSkills:['Node.js','Express.js','SQL'], isPaid:false },
+    { id:'analyticsplus', short:'AP', role:'Data Analyst Intern', company:'AnalyticsPlus', location:'Office', city:'Bengaluru', duration:'3 Months', stipend:'₹ 15,000 / month', requiredSkills:['SQL','Excel','Python'], isPaid:true },
+    { id:'mlbase', short:'MB', role:'Applied ML Intern', company:'MLBase', location:'Online', city:'Remote', duration:'5 Months', stipend:'₹ 32,000 / month', requiredSkills:['Python','Scikit-learn','Feature Engineering'], isPaid:false },
+    { id:'appsmiths', short:'AS', role:'Mobile Intern', company:'AppSmiths', location:'Office', city:'Chennai', duration:'3 Months', stipend:'₹ 11,000 / month', requiredSkills:['Flutter','Dart','Firebase'], isPaid:true },
+    { id:'securecore', short:'SC', role:'Security Research Intern', company:'SecureCore', location:'Office', city:'Bengaluru', duration:'4 Months', stipend:'₹ 20,000 / month', requiredSkills:['Penetration Testing','Burp Suite','Python'], isPaid:false },
+    { id:'aistart', short:'AS2', role:'AI Intern', company:'AIStart', location:'Online', city:'Remote', duration:'4 Months', stipend:'₹ 21,000 / month', requiredSkills:['Python','PyTorch','NLP'], isPaid:true },
+    { id:'uxlabs', short:'UX', role:'UX Design Intern', company:'UXLabs', location:'Online', city:'Remote', duration:'3 Months', stipend:'Unpaid (Certificate)', requiredSkills:['Figma','User Research','Wireframing'], isPaid:false }
+  ];
+
+  let filterMode = 'all';
+  const companiesGrid = document.getElementById('companiesGrid');
+  const selectedChip = document.getElementById('selectedChip');
+  const filterPaidBtn = document.getElementById('filterPaid');
+  const filterFreeBtn = document.getElementById('filterFree');
+  const filterAllBtn = document.getElementById('filterAll');
+
+  filterPaidBtn.addEventListener('click', () => setFilter('paid'));
+  filterFreeBtn.addEventListener('click', () => setFilter('free'));
+  filterAllBtn.addEventListener('click', () => setFilter('all'));
+
+  function setFilter(mode){
+    filterMode = mode;
+    [filterPaidBtn, filterFreeBtn, filterAllBtn].forEach(b => b.classList.remove('active'));
+    if (mode === 'paid') filterPaidBtn.classList.add('active');
+    else if (mode === 'free') filterFreeBtn.classList.add('active');
+    else filterAllBtn.classList.add('active');
+    refreshMatches();
+  }
+
+  function escapeHTML(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  // --- New Load More Logic ---
+  let visibleCompanies = [];
+  let allMatches = [];
+  let alreadyShown = new Set();
+
+  const loadMoreBtn = document.querySelector('.file-label');
+  loadMoreBtn.textContent = '➕ Load More';
+  loadMoreBtn.style.cursor = 'pointer';
+
+  loadMoreBtn.addEventListener('click', () => {
+    addRandomCompanies(4);
+    renderVisible();
+  });
+
+  function getSelectedSkillsFromURL() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      let skillsParam = params.get('skills');
+      if (!skillsParam) return [];
+      try { skillsParam = decodeURIComponent(skillsParam); } catch (e) {}
+      const parsed = JSON.parse(skillsParam);
+      return parsed.map(s => (s && (s.name || s)).toString().trim().toLowerCase());
+    } catch { return []; }
+  }
+
+  function refreshMatches() {
+    const selectedSkillNames = getSelectedSkillsFromURL();
+    const byPaid = companies.filter(c => {
+      if (filterMode === 'paid') return c.isPaid === true;
+      if (filterMode === 'free') return c.isPaid === false;
+      return true;
+    });
+
+    allMatches = selectedSkillNames.length === 0
+      ? byPaid.slice()
+      : byPaid.filter(c =>
+          c.requiredSkills.some(rs =>
+            selectedSkillNames.includes(rs.toString().toLowerCase())
+          )
+        );
+
+    visibleCompanies = allMatches.slice(); // show only matches initially
+    alreadyShown = new Set(visibleCompanies.map(c => c.id));
+    renderVisible();
+  }
+
+  function addRandomCompanies(count) {
+    const remaining = companies.filter(c => !alreadyShown.has(c.id));
+    const shuffled = remaining.sort(() => 0.5 - Math.random());
+    const toAdd = shuffled.slice(0, count);
+    visibleCompanies = visibleCompanies.concat(toAdd);
+    toAdd.forEach(c => alreadyShown.add(c.id));
+  }
+
+  function renderVisible() {
+    companiesGrid.innerHTML = '';
+
+    visibleCompanies.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'card ' + (c.isPaid ? 'paid' : 'free');
+      card.onclick = () => {
+        const companyId = (c.id || c.company || c.name || 'company')
+          .toString()
+          .toLowerCase()
+          .replace(/\s+/g, '');
+        sessionStorage.setItem("companiesState", window.location.href);
+        window.location.href = `company-details.html?id=${encodeURIComponent(companyId)}`;
+      };
+      card.innerHTML = `
+        <div class="top">
+          <div class="logo">${escapeHTML(c.short)}</div>
+          <div style="flex:1">
+            <div class="role">${escapeHTML(c.role)}</div>
+            <div class="company">${escapeHTML(c.company)} • ${escapeHTML(c.city)}</div>
+            <div class="meta">
+              <div class="m">${escapeHTML(c.duration)}</div>
+              <div class="m">${escapeHTML(c.location)}</div>
+              <div class="m">${escapeHTML(c.isPaid ? c.stipend : 'Unpaid')}</div>
+            </div>
+          </div>
+        </div>
+        <div class="stipend">${escapeHTML(c.isPaid ? c.stipend : 'Unpaid')}</div>
+        <div class="skills-row">
+          ${c.requiredSkills.slice(0,6).map(s=>`<span class="skill-pill">${escapeHTML(s)}</span>`).join('')}
+        </div>
+      `;
+      companiesGrid.appendChild(card);
+    });
+
+    // Fade out button if no more companies left
+    if (alreadyShown.size >= companies.length) {
+      loadMoreBtn.style.opacity = '0';
+      setTimeout(()=>loadMoreBtn.style.display='none',300);
+    } else {
+      loadMoreBtn.style.display = 'inline-flex';
+      loadMoreBtn.style.opacity = '1';
+    }
+  }
+
+  refreshMatches();
+
+  // --- Dynamic Island Notification ---
+  const urlParams = new URLSearchParams(window.location.search);
+  const notifyMsg = urlParams.get("notify");
+
+  if (notifyMsg) {
+    const text = decodeURIComponent(notifyMsg);
+    const island = document.createElement("div");
+    island.textContent = text;
+    document.body.appendChild(island);
+
+    Object.assign(island.style, {
+      position: "fixed",
+      top: "40px",
+      left: "50%",
+      transform: "translateX(-50%) scaleX(0)",
+      background: "rgba(34,197,94,0.95)",
+      color: "#fff",
+      padding: "0 0",
+      borderRadius: "999px",
+      fontWeight: "600",
+      fontSize: "0.95rem",
+      letterSpacing: "0.3px",
+      textAlign: "center",
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      minHeight: "20px",
+      minWidth: "20px",
+      width: "20px",
+      height: "20px",
+      boxShadow: "0 8px 30px rgba(0,0,0,0.25)",
+      backdropFilter: "blur(10px)",
+      opacity: "0",
+      transition: "all 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
+      zIndex: "9999",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      pointerEvents: "none"
+    });
+
+    setTimeout(() => {
+      island.style.opacity = "1";
+      island.style.minWidth = "260px";
+      island.style.width = "auto";
+      island.style.padding = "12px 26px";
+      island.style.height = "44px";
+      island.style.transform = "translateX(-50%) scaleX(1)";
+      history.replaceState(null, "", window.location.pathname);
+    }, 100);
+
+    setTimeout(() => {
+      island.style.padding = "0";
+      island.style.minWidth = "20px";
+      island.style.width = "20px";
+      island.style.height = "20px";
+      island.style.opacity = "0";
+      setTimeout(() => island.remove(), 600);
+    }, 3400);
+  }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">

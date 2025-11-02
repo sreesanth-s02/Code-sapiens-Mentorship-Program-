@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Internship</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141e30, #0a0f1a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      width: 80%;
+      max-width: 900px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .details h2 {
+      margin-top: 0;
+      color: #a78bfa;
+      font-size: 1.8rem;
+    }
+
+    .details p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    form {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input,
+    textarea,
+    button {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input,
+    textarea {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      resize: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    button {
+      background-color: #7b1fa2;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #9c27b0;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 90%;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="details">
+      <h2 id="companyName">Loading...</h2>
+      <p><strong>Role:</strong> <span id="role"></span></p>
+      <p><strong>Type:</strong> <span id="type"></span></p>
+      <p>Fill in your details to apply for this internship. Make sure your contact info is correct so the company can reach out to you.</p>
+    </div>
+
+    <form id="applyForm">
+      <input type="text" id="fullName" placeholder="Full Name" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <textarea rows="4" id="message" placeholder="Why are you interested?" required></textarea>
+      <button type="submit" id="applyBtn">Submit Application</button>
+    </form>
+  </div>
+
+  <script>
+    // Fade-in effect
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+    });
+
+    // Extract company info from URL
+    const params = new URLSearchParams(window.location.search);
+    const companyName = params.get("company") || "Unknown Company";
+    const role = params.get("role") || "Intern";
+    const type = params.get("paid") || "Internship";
+
+    document.getElementById("companyName").textContent = companyName;
+    document.getElementById("role").textContent = role;
+    document.getElementById("type").textContent = type;
+
+    // Handle form submission
+    document.getElementById("applyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const phone = document.getElementById("phone").value.trim();
+      if (!/^[0-9]+$/.test(phone)) {
+        alert("❌ Please enter a valid phone number (numbers only).");
+        return;
+      }
+
+      document.body.classList.remove("loaded");
+
+      // Encode notification message
+      const notifyMsg = encodeURIComponent(`Application sent successfully to ${companyName}!`);
+      const previousParams = sessionStorage.getItem("filterParams") || "";
+
+      // Redirect with message
+      setTimeout(() => {
+        window.location.href = `companies.html?notify=${notifyMsg}`;
+      }, 600);
+    });
+  </script>
+</body>
+</html>
